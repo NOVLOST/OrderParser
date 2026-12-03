@@ -2,7 +2,7 @@
 
 **Платформа для сбора заказов на грузоперевозки с различных розничных площадок**
 
-Версия: 0.0.5  
+Версия: 0.0.6  
 Статус: разработка продолжается
 
 ---
@@ -47,8 +47,8 @@ project/ ├── backend/ │ ├── main.py │ └── requirements.txt
 ### Docker Hub
 
 ```bash
-docker pull ixtis/OrderParser:0.0.1
-docker run --rm -p 8080:8080 ixtis/OrderParser:0.0.1
+docker pull ixtis/OrderParser:0.0.6
+docker run --rm -p 8080:8080 ixtis/OrderParser:0.0.6
 ```
 После запуска откройте в браузере:
 
@@ -59,7 +59,7 @@ http://localhost:8080
 
 Если нужно собрать образ самостоятельно:
 ```
-docker build -t ixtis/OrderParser:0.0.1 .
+docker build -t ixtis/OrderParser:0.0.6 .
 ```
 Ссылки
 
