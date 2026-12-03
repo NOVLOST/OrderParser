@@ -34,7 +34,7 @@ from storage import (
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-app = FastAPI(title="OrderParser", version="0.0.3")
+app = FastAPI(title="OrderParser", version="0.0.6")
 
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
@@ -122,6 +122,7 @@ def order_new_submit(
         cargo=cargo,
         price=price,
         source_place=source_place,
+         priority=priority,
     )
 
     if not result.ok:

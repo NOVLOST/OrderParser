@@ -64,7 +64,7 @@ def create_order(
     cargo: str,
     price: str | int,
     source_place: str | int,
-    priority="3": str | int
+    priority: str | int = "3",
 ) -> ActionResult:
     """Создаёт заказ. Возвращает ActionResult.
 
@@ -110,6 +110,13 @@ def create_order(
         return ActionResult.failure(
             f"Площадка с id={source_id} не найдена в справочнике."
         )
+    try:
+        priority_value = int(priority)
+        if priority_value < 1 or priority_value > 5:
+            priority_value = 3
+    except (TypeError, ValueError):
+        priority_value = 3
+    
 
     try:
         order = _add_order(
@@ -118,6 +125,8 @@ def create_order(
             cargo=cargo,
             price=price_value,
             source_place=source_id,
+            priority=priority_value,
+            
         )
     except ValueError as exc:
         # Страховка: сюда попадём, если хранилище отклонит данные.

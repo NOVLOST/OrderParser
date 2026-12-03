@@ -237,6 +237,7 @@ def add_order(
     cargo: str,
     price: int,
     source_place: int,
+    priority: int = 3,
 ) -> Order:
     """Добавляет заказ и возвращает его с присвоенным id."""
     if not where_from or not where_to:

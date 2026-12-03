@@ -62,9 +62,9 @@
                         <td>{{ order.where_to }}</td>
                         <td>{{ order.cargo }}</td>
                         <td class="text-end">{{ order.price }}</td>
-                        <td>
-    <span class="badge bg-{% if o.priority >= 5 %}danger{% elif o.priority >= 4 %}warning text-dark{% elif o.priority >= 3 %}secondary{% else %}light text-dark{% endif %}">
-        {{ o.priority }}
+     <td>
+    <span class="badge bg-{% if order.priority >= 5 %}danger{% elif order.priority >= 4 %}warning text-dark{% elif order.priority >= 3 %}secondary{% else %}light text-dark{% endif %}">
+        {{ order.priority }}
     </span>
 </td>
                         <td>{{ order.source_name }}</td>
