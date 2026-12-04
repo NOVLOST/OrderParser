@@ -50,6 +50,32 @@ project/ ├── backend/ │ ├── main.py │ └── requirements.txt
 docker pull ixtis/OrderParser:0.0.6
 docker run --rm -p 8080:8080 ixtis/OrderParser:0.0.6
 ```
+### Для проверки работоспособности миграций  
+#### запустите старую версию и сделайте запись 
+```bash
+git checkout lab5
+docker compose down -v
+docker compose up -d
+```
+#### запустите новую версию .У старых записей появится новый столбец "приоритет"
+```bash 
+git checkout lab6
+docker compose up -d
+```
+#### Для проверки надежности системы Бэкапа базы данных 
+```bash
+docker compose run --rm backup
+dir .\backup
+```
+#### после сохранения бэкапа. Следующие команды уничтожают БД и создают ее заново из Бэкапа
+```bash
+docker compose down -v
+docker compose up -d db
+docker compose run --rm restore
+docker compose up -d
+```
+
+
 После запуска откройте в браузере:
 
 http://localhost:8080
