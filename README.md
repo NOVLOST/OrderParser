@@ -2,7 +2,7 @@
 
 **Платформа для сбора заказов на грузоперевозки с различных розничных площадок**
 
-Версия: 0.0.1  
+Версия: 0.0.6  
 Статус: разработка продолжается
 
 ---
@@ -33,14 +33,11 @@ OrderParser — веб-приложение, которое собирает з�
 Планируется добавить: **Scrapling** для парсинга заказов.
 
 ---
-```
-## Структура проекта
-project/ ├── backend/ │ ├── main.py │ └── requirements.txt
-├── templates/ │ └── index.html
-├── static/ │ └── style.css
-├── Dockerfile └── README.md
 
-```
+## Структура проекта
+project/ ├── backend/ │ ├── main.py │ └── requirements.txt ├── templates/ │ └── index.html ├── static/ │ └── style.css ├── Dockerfile └── README.md
+
+
 ---
 
 ## Запуск
@@ -50,9 +47,35 @@ project/ ├── backend/ │ ├── main.py │ └── requirements.txt
 ### Docker Hub
 
 ```bash
-docker pull ixtis/OrderParser:0.0.1
-docker run --rm -p 8080:8080 ixtis/OrderParser:0.0.1
+docker pull ixtis/OrderParser:0.0.6
+docker run --rm -p 8080:8080 ixtis/OrderParser:0.0.6
 ```
+### Для проверки работоспособности миграций  
+#### запустите старую версию и сделайте запись 
+```bash
+git checkout lab5
+docker compose down -v
+docker compose up -d
+```
+#### запустите новую версию .У старых записей появится новый столбец "приоритет"
+```bash 
+git checkout lab6
+docker compose up -d
+```
+#### Для проверки надежности системы Бэкапа базы данных 
+```bash
+docker compose run --rm backup
+dir .\backup
+```
+#### после сохранения бэкапа. Следующие команды уничтожают БД и создают ее заново из Бэкапа
+```bash
+docker compose down -v
+docker compose up -d db
+docker compose run --rm restore
+docker compose up -d
+```
+
+
 После запуска откройте в браузере:
 
 http://localhost:8080
@@ -62,7 +85,7 @@ http://localhost:8080
 
 Если нужно собрать образ самостоятельно:
 ```
-docker build -t ixtis/OrderParser:0.0.1 .
+docker build -t ixtis/OrderParser:0.0.6 .
 ```
 Ссылки
 
