@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}OrderParser — список заказов{% endblock %}
+
+{% block content %}
+<h1>Список заказов</h1>
+<p>Все заказы, собранные с подключённых площадок и добавленные вручную.</p>
+
+<div style="margin: 20px 0; display: flex; gap: 10px; align-items: center;">
+    <a href="/orders/new" class="btn btn-primary">Добавить заказ</a>
+    <button id="parse-btn" class="btn btn-success" onclick="startParsing()">🔄 Запустить парсинг Perevozka24</button>
+    <span id="parse-status" style="margin-left: 10px; color: #666;"></span>
+</div>
+
+<div class="filter-block" style="margin: 20px 0;">
+    <label>Площадка:</label>
+    <select onchange="if(this.value) location.href='/orders?source='+this.value; else location.href='/orders';">
+        <option value="">Все площадки</option>
+        {% for src in sources %}
+        <option value="{{ src.id }}" {% if selected_source == src.id %}selected{% endif %}>
+            {{ src.name }}
+        </option>
+        {% endfor %}
+    </select>
+    {% if selected_source %}
+    <a href="/orders" class="btn btn-secondary">Сбросить</a>
+    {% endif %}
+</div>
+
+{% if orders %}
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+        <tr style="background: #f3f4f6;">
+            <th>№</th>
+            <th>Откуда</th>
+            <th>Куда</th>
+            <th>Груз</th>
+            <th>Цена, ₽</th>
+            <th>Приоритет</th>
+            <th>Внешний ID</th>
+            <th>Площадка</th>
+            <th>Дата</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.where_from }}</td>
+            <td>{{ order.where_to }}</td>
+            <td>{{ order.cargo }}</td>
+            <td>{{ order.price }}</td>
+            <td>{{ order.priority }}</td>
+            <td>{{ order.external_id or '—' }}</td>
+            <td>{{ order.source_name }}</td>
+            <td>{{ order.date.strftime("%d.%m.%Y %H:%M") }}</td>
+            <td><a href="/orders/{{ order.id }}" class="btn btn-sm">Открыть</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    {% if selected_source %}
+    <p>С выбранной площадки пока нет заказов.</p>
+    <a href="/orders" class="btn btn-secondary">Показать все заказы</a>
+    {% else %}
+    <p>Заказов пока нет.</p>
+    <a href="/orders/new" class="btn btn-primary">Добавить первый заказ</a>
+    {% endif %}
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="/">На главную</a></p>
+
+<script>
+async function startParsing() {
+    const btn = document.getElementById('parse-btn');
+    const status = document.getElementById('parse-status');
+    const sources = {{ sources | tojson }};
+    const pv24Source = sources.find(s => s.name === 'Perevozka24');
+    
+    if (!pv24Source) {
+        status.textContent = '❌ Площадка Perevozka24 не найдена';
+        status.style.color = '#dc2626';
+        return;
+    }
+    
+    btn.disabled = true;
+    btn.textContent = '⏳ Запуск...';
+    status.textContent = '';
+    
+    try {
+        const response = await fetch(`/api/parse/${pv24Source.id}`, { method: 'POST' });
+        const data = await response.json();
+        if (data.ok) {
+            status.textContent = '✅ ' + data.message + ' (обновите страницу через 30 сек)';
+            status.style.color = '#16a34a';
+        } else {
+            status.textContent = '❌ ' + data.message;
+            status.style.color = '#dc2626';
+        }
+    } catch (e) {
+        status.textContent = '❌ Ошибка соединения';
+        status.style.color = '#dc2626';
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 Запустить парсинг Perevozka24';
+    }
+}
+</script>
+{% endblock %}
