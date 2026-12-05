@@ -32,6 +32,7 @@ docs/        документация
 ```
 
 Блок запуска
+```
 Репозиторий: https://github.com/NOVLOST/OrderParser
 Ветка: lab7
 Pull Request: https://github.com/NOVLOST/OrderParser/pull/7
@@ -40,7 +41,7 @@ Pull Request: https://github.com/NOVLOST/OrderParser/pull/7
 git clone -b lab7 https://github.com/NOVLOST/OrderParser
 cd OrderParser
 docker compose up -d
-
+```
 
 Публикация образа:
 ```bash
