@@ -25,7 +25,7 @@
 ## Быстрая установка
 
 ```bash
-docker pull --platform linux/amd64 ixtis/mispisit-lab1:0.0.7
+docker pull --platform linux/amd64 ixtis/orderparser:0.0.7
 ```
 Открыть: http://localhost:8080
 | Компонент | Технология | Версия | Зачем |
