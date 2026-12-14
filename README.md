@@ -25,9 +25,7 @@
 ## Быстрая установка
 
 ```bash
-git clone -b lab7 https://github.com/NOVLOST/OrderParser
-cd OrderParser
-docker compose up -d
+docker pull --platform linux/amd64 ixtis/mispisit-lab1:0.0.7
 ```
 Открыть: http://localhost:8080
 | Компонент | Технология | Версия | Зачем |
